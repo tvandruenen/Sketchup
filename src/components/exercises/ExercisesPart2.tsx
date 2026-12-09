@@ -482,6 +482,7 @@ interface Level7Props extends ExerciseProps {
   dice: DiceDimensions;
   checkedDiceSteps: number[];
   onToggleDiceStep: (stepNumber: number) => void;
+  section?: 'quiz' | 'steps' | 'all';
 }
 
 export const Level7Exercise: React.FC<Level7Props> = ({
@@ -490,6 +491,7 @@ export const Level7Exercise: React.FC<Level7Props> = ({
   dice,
   checkedDiceSteps,
   onToggleDiceStep,
+  section = 'all',
 }) => {
   const [previewFace, setPreviewFace] = useState<number>(5);
   const [openHintStep, setOpenHintStep] = useState<number | null>(null);
@@ -580,9 +582,11 @@ export const Level7Exercise: React.FC<Level7Props> = ({
   };
 
   return (
-    <div className="space-y-8">
-      {/* Interactive Opposite-7 Checker (Auto-graded) */}
-      <section className="rounded-lg border border-sky-200 bg-sky-50/60 p-4">
+    <div className="space-y-6">
+      {section !== 'steps' && (
+        <>
+          {/* Interactive Opposite-7 Checker (Auto-graded) */}
+          <section className="rounded-lg border border-sky-200 bg-sky-50/60 p-4">
         <div className="flex flex-wrap items-baseline justify-between gap-2 mb-2">
           <h3 className="text-base font-semibold text-slate-900">
             Snelle check vooraf: Tegenover elkaar is samen 7
@@ -693,8 +697,10 @@ export const Level7Exercise: React.FC<Level7Props> = ({
           <DiceDotGridIllustration faceValue={previewFace} diceSizeMm={dice.sizeMm} />
         </div>
       </section>
+        </>
+      )}
 
-      {/* 9 Guided Practical Steps */}
+      {section !== 'quiz' && (
       <section aria-labelledby="dice-steps-title">
         <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
           <h3 id="dice-steps-title" className="text-base font-semibold text-slate-900">
@@ -760,6 +766,7 @@ export const Level7Exercise: React.FC<Level7Props> = ({
           })}
         </div>
       </section>
+      )}
     </div>
   );
 };

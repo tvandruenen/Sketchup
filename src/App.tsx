@@ -223,45 +223,34 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
-      {/* Strict 3-Zone Top Bar */}
+      {/* Compact 3-Zone Top Bar suitable for half-screen (~600-768px) */}
       <header className="border-b border-slate-200 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-8">
-          {/* Zone 1: Brand Title */}
+        <div className="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
           <button
             type="button"
             onClick={() => setView('roadmap')}
-            className="text-lg font-bold tracking-tight text-slate-900 hover:text-sky-700 whitespace-nowrap shrink-0"
+            className="text-base font-bold tracking-tight text-slate-900 hover:text-sky-700 whitespace-nowrap shrink-0"
           >
             SketchUp Avontuur
           </button>
 
-          {/* Zone 2: 5 Concise Nav Links */}
           <nav
             aria-label="Hoofdnavigatie"
-            className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600"
+            className="hidden sm:flex items-center gap-4 text-xs font-medium text-slate-600"
           >
             <button
               type="button"
               onClick={() => setView('roadmap')}
-              className={`whitespace-nowrap shrink-0 transition-colors hover:text-slate-900 ${
+              className={`whitespace-nowrap shrink-0 hover:text-slate-900 ${
                 view === 'roadmap' ? 'text-sky-700 underline underline-offset-4' : ''
               }`}
             >
-              Routekaart
-            </button>
-            <button
-              type="button"
-              onClick={() => openLevel(progress.lastVisitedLevelId || activeLevelId)}
-              className={`whitespace-nowrap shrink-0 transition-colors hover:text-slate-900 ${
-                view === 'level' ? 'text-sky-700 underline underline-offset-4' : ''
-              }`}
-            >
-              Huidig level
+              Route
             </button>
             <button
               type="button"
               onClick={openGames}
-              className={`whitespace-nowrap shrink-0 transition-colors hover:text-slate-900 ${
+              className={`whitespace-nowrap shrink-0 hover:text-slate-900 ${
                 view === 'games' ? 'text-sky-700 underline underline-offset-4' : ''
               }`}
             >
@@ -270,16 +259,16 @@ export default function App() {
             <button
               type="button"
               onClick={() => setView('checklist')}
-              className={`whitespace-nowrap shrink-0 transition-colors hover:text-slate-900 ${
+              className={`whitespace-nowrap shrink-0 hover:text-slate-900 ${
                 view === 'checklist' ? 'text-sky-700 underline underline-offset-4' : ''
               }`}
             >
-              Eindcontrole
+              Controle
             </button>
             <button
               type="button"
               onClick={() => setView('teacher')}
-              className={`whitespace-nowrap shrink-0 transition-colors hover:text-slate-900 ${
+              className={`whitespace-nowrap shrink-0 hover:text-slate-900 ${
                 view === 'teacher' ? 'text-sky-700 underline underline-offset-4' : ''
               }`}
             >
@@ -287,70 +276,43 @@ export default function App() {
             </button>
           </nav>
 
-          {/* Zone 3: Primary Action */}
-          <div className="shrink-0">
-            <button
-              type="button"
-              onClick={() => openLevel(progress.lastVisitedLevelId || 1)}
-              className="rounded-lg bg-sky-600 px-4 py-2 text-xs font-semibold text-white hover:bg-sky-700 transition-colors whitespace-nowrap shrink-0"
-            >
-              Verder leren
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => openLevel(progress.lastVisitedLevelId || 1)}
+            className="rounded-lg bg-sky-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-sky-700 whitespace-nowrap shrink-0"
+          >
+            Level {progress.lastVisitedLevelId || 1}
+          </button>
         </div>
 
-        {/* Mobile Secondary Nav Row */}
+        {/* Tiny screen fallback */}
         <nav
           aria-label="Mobiele navigatie"
-          className="flex md:hidden items-center justify-around border-t border-slate-100 px-2 py-2 text-xs font-medium text-slate-700"
+          className="flex sm:hidden items-center justify-around border-t border-slate-100 px-2 py-2 text-xs font-medium text-slate-700"
         >
-          <button
-            type="button"
-            onClick={() => setView('roadmap')}
-            className={view === 'roadmap' ? 'text-sky-700 font-semibold' : ''}
-          >
-            Routekaart
+          <button type="button" onClick={() => setView('roadmap')} className={view === 'roadmap' ? 'text-sky-700 font-semibold' : ''}>
+            Route
           </button>
-          <button
-            type="button"
-            onClick={() => openLevel(progress.lastVisitedLevelId || activeLevelId)}
-            className={view === 'level' ? 'text-sky-700 font-semibold' : ''}
-          >
-            Level {activeLevelId}
-          </button>
-          <button
-            type="button"
-            onClick={openGames}
-            className={view === 'games' ? 'text-sky-700 font-semibold' : ''}
-          >
+          <button type="button" onClick={openGames} className={view === 'games' ? 'text-sky-700 font-semibold' : ''}>
             Spelletjes
           </button>
-          <button
-            type="button"
-            onClick={() => setView('checklist')}
-            className={view === 'checklist' ? 'text-sky-700 font-semibold' : ''}
-          >
-            Eindcontrole
+          <button type="button" onClick={() => setView('checklist')} className={view === 'checklist' ? 'text-sky-700 font-semibold' : ''}>
+            Controle
           </button>
-          <button
-            type="button"
-            onClick={() => setView('teacher')}
-            className={view === 'teacher' ? 'text-sky-700 font-semibold' : ''}
-          >
+          <button type="button" onClick={() => setView('teacher')} className={view === 'teacher' ? 'text-sky-700 font-semibold' : ''}>
             Docent
           </button>
         </nav>
       </header>
 
-      {/* Main Content Container */}
-      <div className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8">
+      {/* Half-screen friendly single-column workspace */}
+      <main className="flex-1 max-w-3xl w-full mx-auto px-4 py-6">
         {view === 'roadmap' && (
           <RoadmapView
             progress={progress}
             settings={settings}
             onSelectLevel={openLevel}
             onOpenGames={openGames}
-            onOpenChecklist={() => setView('checklist')}
           />
         )}
 
@@ -395,13 +357,12 @@ export default function App() {
             onResetStudentProgress={handleResetProgress}
           />
         )}
-      </div>
+      </main>
 
-      {/* Quiet Footer */}
       <footer className="border-t border-slate-200 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-          <span>SketchUp Avontuur · Oefenspel voor vmbo klas 1 naast SketchUp 2026 Desktop</span>
-          <span>Voortgang wordt lokaal op dit apparaat opgeslagen (geen account nodig)</span>
+        <div className="max-w-3xl mx-auto px-4 py-3 text-[11px] text-slate-500 flex flex-wrap justify-between gap-2">
+          <span>SketchUp Avontuur · Oefenspel naast SketchUp 2026</span>
+          <span>Voortgang lokaal opgeslagen (geen account)</span>
         </div>
       </footer>
     </div>
