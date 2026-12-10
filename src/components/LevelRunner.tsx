@@ -22,6 +22,7 @@ import {
   Level7Exercise,
   Level8Exercise,
 } from './exercises/ExercisesPart2';
+import { LevelActionAnimation } from './illustrations/ActionAnimations';
 import { CustomToolIllustration } from './illustrations/SketchUpIllustrations';
 
 interface LevelRunnerProps {
@@ -188,9 +189,12 @@ export const LevelRunner: React.FC<LevelRunnerProps> = ({
           <div className="p-5 space-y-5">
             <p className="text-sm text-slate-800 leading-relaxed">{introText}</p>
 
+            {/* Bewegende uitleg van knoppen en handelingen */}
+            <LevelActionAnimation levelId={level.id} dice={settings.dice} />
+
             <div className="rounded-lg bg-slate-50 border border-slate-200 p-4 space-y-2">
               <div className="text-xs font-semibold text-slate-900">Wat leer je?</div>
-              <ul className="space-y-1 text-sm text-slate-700 list-disc pl-5">
+              <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5">
                 {level.learningGoals.map((goal, idx) => (
                   <li key={idx}>{goal}</li>
                 ))}
@@ -198,8 +202,8 @@ export const LevelRunner: React.FC<LevelRunnerProps> = ({
             </div>
 
             {level.glossary.length > 0 && (
-              <div className="space-y-1.5 text-xs text-slate-700">
-                <div className="font-semibold text-slate-900">Begrippen:</div>
+              <div className="space-y-2 text-xs text-slate-700">
+                <div className="font-semibold text-slate-900">Belangrijke woorden:</div>
                 {level.glossary.map((item) => (
                   <p key={item.term}>
                     <strong>{item.term}:</strong> {item.explanation}
@@ -211,7 +215,7 @@ export const LevelRunner: React.FC<LevelRunnerProps> = ({
             {level.id === 3 && (
               <details className="rounded-lg border border-slate-200 bg-slate-50 p-3.5">
                 <summary className="cursor-pointer text-xs font-semibold text-slate-800">
-                  Spiekbrief: bekijk alle 10 gereedschappen (zelfgemaakte tekeningen)
+                  Spiekbrief: alle 10 knoppen op een rij
                 </summary>
                 <div className="mt-3 grid grid-cols-2 gap-2">
                   {SKETCHUP_TOOLS.map((tool) => (
@@ -283,9 +287,17 @@ export const LevelRunner: React.FC<LevelRunnerProps> = ({
                 section="steps"
               />
             ) : (
-              <ol className="space-y-2 text-sm text-slate-800 list-decimal pl-5">
+              <ol className="space-y-2.5">
                 {level.practicalSteps.map((step, i) => (
-                  <li key={i}>{step}</li>
+                  <li
+                    key={i}
+                    className="flex items-start gap-3 rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900"
+                  >
+                    <span className="font-mono text-xs font-bold text-sky-700 mt-0.5 shrink-0">
+                      {i + 1}.
+                    </span>
+                    <span>{step}</span>
+                  </li>
                 ))}
               </ol>
             )}

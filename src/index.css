@@ -3,14 +3,47 @@
 @layer base {
   :root {
     --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-dyslexia: "Lexend", "Plus Jakarta Sans", ui-sans-serif, sans-serif;
     --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 16px;
+  }
+
+  html[data-font-scale="large"] {
+    font-size: 18px;
+  }
+
+  html[data-font-scale="xlarge"] {
+    font-size: 20px;
   }
 
   body {
     font-family: var(--font-sans);
     background-color: #f8fafc;
     color: #0f172a;
-    line-height: 1.6;
+    line-height: 1.65;
+  }
+
+  html[data-dyslexia="true"] body {
+    font-family: var(--font-dyslexia);
+    background-color: #f5f2e9;
+    color: #1c1917;
+    letter-spacing: 0.03em;
+    word-spacing: 0.1em;
+    line-height: 1.85;
+  }
+
+  html[data-dyslexia="true"] .bg-white {
+    background-color: #fcfaf4;
+  }
+
+  html[data-dyslexia="true"] .bg-slate-50 {
+    background-color: #f3efe4;
+  }
+
+  html[data-dyslexia="true"] p,
+  html[data-dyslexia="true"] li {
+    max-width: 62ch;
+    text-align: left;
   }
 
   code,
@@ -34,6 +67,116 @@
     outline: 2px solid #0284c7;
     outline-offset: 2px;
   }
+}
+
+/* Calm, purposeful instructional animations for SketchUp tools & actions */
+@keyframes su-pulse-soft {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+
+@keyframes su-draw-line {
+  0% { stroke-dashoffset: 120; }
+  55%, 100% { stroke-dashoffset: 0; }
+}
+
+@keyframes su-grow-rect {
+  0% { transform: scale(0.15); opacity: 0.5; }
+  55%, 100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes su-push-up {
+  0%, 15% { transform: translateY(22px); }
+  65%, 100% { transform: translateY(0px); }
+}
+
+@keyframes su-push-side {
+  0%, 15% { transform: scaleY(0.15); }
+  65%, 100% { transform: scaleY(1); }
+}
+
+@keyframes su-push-down {
+  0%, 20% { transform: translateY(0px); }
+  70%, 100% { transform: translateY(8px); }
+}
+
+@keyframes su-guide-slide {
+  0%, 15% { transform: translateX(-34px); opacity: 0.35; }
+  65%, 100% { transform: translateX(0px); opacity: 1; }
+}
+
+@keyframes su-pan-move {
+  0%, 100% { transform: translateX(-14px); }
+  50% { transform: translateX(14px); }
+}
+
+@keyframes su-zoom-scale {
+  0%, 100% { transform: scale(0.82); }
+  50% { transform: scale(1.16); }
+}
+
+@keyframes su-orbit-spin {
+  0%, 100% { transform: rotate(-10deg) scaleX(0.95); }
+  50% { transform: rotate(10deg) scaleX(1.06); }
+}
+
+@keyframes su-erase-fade {
+  0%, 25% { opacity: 1; }
+  65%, 100% { opacity: 0.15; }
+}
+
+@keyframes su-cursor-move {
+  0%, 15% { transform: translate(0px, 0px); }
+  65%, 100% { transform: translate(28px, -18px); }
+}
+
+.anim-draw-line {
+  stroke-dasharray: 120;
+  animation: su-draw-line 2.8s ease-in-out infinite;
+}
+
+.anim-grow-rect {
+  transform-origin: 50px 100px;
+  animation: su-grow-rect 2.8s ease-in-out infinite;
+}
+
+.anim-push-up {
+  animation: su-push-up 3s ease-in-out infinite;
+}
+
+.anim-push-side {
+  transform-origin: center bottom;
+  animation: su-push-side 3s ease-in-out infinite;
+}
+
+.anim-push-down {
+  animation: su-push-down 3s ease-in-out infinite;
+}
+
+.anim-guide-slide {
+  animation: su-guide-slide 3s ease-in-out infinite;
+}
+
+.anim-pan-move {
+  animation: su-pan-move 3s ease-in-out infinite;
+}
+
+.anim-zoom-scale {
+  transform-origin: center;
+  animation: su-zoom-scale 3s ease-in-out infinite;
+}
+
+.anim-orbit-spin {
+  transform-origin: center;
+  animation: su-orbit-spin 3.2s ease-in-out infinite;
+}
+
+.anim-erase-fade {
+  animation: su-erase-fade 2.6s ease-in-out infinite;
+}
+
+.anim-pulse-soft {
+  animation: su-pulse-soft 2.4s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

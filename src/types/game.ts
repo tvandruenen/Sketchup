@@ -76,6 +76,13 @@ export interface MiniGameStats {
   soundEnabled: boolean;
 }
 
+export type FontScale = 'normal' | 'large' | 'xlarge';
+
+export interface ReadingPreferences {
+  fontScale: FontScale;
+  dyslexiaMode: boolean;
+}
+
 export interface StudentProgress {
   levels: Record<number, LevelProgress>;
   finalChecklist: Record<string, boolean>;

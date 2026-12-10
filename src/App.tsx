@@ -4,7 +4,14 @@ import {
   DEFAULT_TEACHER_SETTINGS,
   LEVELS,
 } from './data/levels';
-import { AppView, MiniGameStats, StudentProgress, TeacherSettings } from './types/game';
+import {
+  AppView,
+  FontScale,
+  MiniGameStats,
+  ReadingPreferences,
+  StudentProgress,
+  TeacherSettings,
+} from './types/game';
 import { RoadmapView } from './components/RoadmapView';
 import { LevelRunner } from './components/LevelRunner';
 import { MiniGamesView } from './components/MiniGamesView';
@@ -14,12 +21,18 @@ import { playTone } from './utils/soundFx';
 
 const PROGRESS_STORAGE_KEY = 'sketchup_avontuur_progress_v1';
 const SETTINGS_STORAGE_KEY = 'sketchup_avontuur_teacher_v1';
+const READING_STORAGE_KEY = 'sketchup_avontuur_reading_v1';
 
 const DEFAULT_MINI_STATS: MiniGameStats = {
   blocksSolved: [],
   sprintBestScore: 0,
   sprintBestStreak: 0,
   soundEnabled: true,
+};
+
+const DEFAULT_READING_PREFS: ReadingPreferences = {
+  fontScale: 'normal',
+  dyslexiaMode: false,
 };
 
 function loadFromStorage<T>(key: string, fallback: T): T {
@@ -41,8 +54,21 @@ export default function App() {
   const [settings, setSettings] = useState<TeacherSettings>(() =>
     loadFromStorage<TeacherSettings>(SETTINGS_STORAGE_KEY, DEFAULT_TEACHER_SETTINGS)
   );
+  const [readingPrefs, setReadingPrefs] = useState<ReadingPreferences>(() =>
+    loadFromStorage<ReadingPreferences>(READING_STORAGE_KEY, DEFAULT_READING_PREFS)
+  );
 
   const miniStats: MiniGameStats = progress.miniGames ?? DEFAULT_MINI_STATS;
+
+  useEffect(() => {
+    document.documentElement.dataset.fontScale = readingPrefs.fontScale;
+    document.documentElement.dataset.dyslexia = readingPrefs.dyslexiaMode ? 'true' : 'false';
+    try {
+      localStorage.setItem(READING_STORAGE_KEY, JSON.stringify(readingPrefs));
+    } catch {
+      // Ignore storage quota errors gracefully
+    }
+  }, [readingPrefs]);
 
   useEffect(() => {
     try {
@@ -59,6 +85,14 @@ export default function App() {
       // Ignore storage quota errors gracefully
     }
   }, [settings]);
+
+  const setFontScale = (fontScale: FontScale) => {
+    setReadingPrefs((prev) => ({ ...prev, fontScale }));
+  };
+
+  const toggleDyslexiaMode = () => {
+    setReadingPrefs((prev) => ({ ...prev, dyslexiaMode: !prev.dyslexiaMode }));
+  };
 
   const openLevel = (levelId: number) => {
     const fallbackEnabled =
@@ -306,7 +340,55 @@ export default function App() {
       </header>
 
       {/* Half-screen friendly single-column workspace */}
-      <main className="flex-1 max-w-3xl w-full mx-auto px-4 py-6">
+      <main className="flex-1 max-w-3xl w-full mx-auto px-4 py-5 space-y-4">
+        {/* Compact Reading & Dyslexia Controls */}
+        <div
+          aria-label="Leesinstellingen"
+          className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600"
+        >
+          <div className="flex items-center gap-1.5">
+            <span>Tekstgrootte:</span>
+            <div className="inline-flex items-center rounded-md border border-slate-200 bg-white p-0.5">
+              {(
+                [
+                  { id: 'normal', label: 'A', title: 'Normaal lettertype' },
+                  { id: 'large', label: 'A+', title: 'Groot lettertype' },
+                  { id: 'xlarge', label: 'A++', title: 'Extra groot lettertype' },
+                ] as const
+              ).map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  title={opt.title}
+                  aria-label={opt.title}
+                  aria-pressed={readingPrefs.fontScale === opt.id}
+                  onClick={() => setFontScale(opt.id)}
+                  className={`px-2 py-0.5 rounded font-semibold transition-colors whitespace-nowrap ${
+                    readingPrefs.fontScale === opt.id
+                      ? 'bg-sky-600 text-white'
+                      : 'text-slate-700 hover:bg-slate-100'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <button
+            type="button"
+            aria-pressed={readingPrefs.dyslexiaMode}
+            onClick={toggleDyslexiaMode}
+            className={`rounded-md border px-2.5 py-1 font-semibold transition-colors whitespace-nowrap ${
+              readingPrefs.dyslexiaMode
+                ? 'bg-amber-100 border-amber-400 text-amber-950'
+                : 'bg-white border-slate-200 text-slate-700 hover:border-slate-300'
+            }`}
+          >
+            {readingPrefs.dyslexiaMode ? 'Dyslexie-leesstand: Aan ✓' : 'Dyslexie-leesstand'}
+          </button>
+        </div>
+
         {view === 'roadmap' && (
           <RoadmapView
             progress={progress}
